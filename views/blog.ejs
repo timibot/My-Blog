@@ -1,0 +1,47 @@
+<%- include('partials/header.ejs') %>
+
+<main class="container my-5">
+  <div class="row align-items-start g-5">
+    <div class="col-lg-6">
+      <div class="p-4 p-md-5 border rounded shadow-sm bg-body-tertiary">
+        <h1 class="mb-4 text-center">Create a New Blog Post</h1>
+
+        <form action="/publish" method="POST">
+          <div class="mb-3">
+            <label for="title" class="form-label fw-bold">Title:</label>
+            <input
+              type="text"
+              class="form-control"
+              id="title"
+              name="title"
+              placeholder="Enter post title"
+              required
+            />
+          </div>
+
+          <div class="mb-4">
+            <label for="content" class="form-label fw-bold">Content:</label>
+            <textarea
+              class="form-control"
+              id="content"
+              name="content"
+              rows="6"
+              placeholder="Write your post here..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-dark btn-lg">
+              Publish
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-6"><%- include('blog-section.ejs') %></div>
+  </div>
+</main>
+
+<%- include('partials/footer.ejs') %>
